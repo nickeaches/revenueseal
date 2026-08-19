@@ -1,0 +1,24 @@
+REVENUESEAL v0.2 — START HERE
+
+WINDOWS (easiest)
+1. Extract this folder into Downloads.
+2. Double-click start_windows.bat.
+3. Browser opens http://127.0.0.1:8000
+4. Click "Owner dashboard".
+5. Demo login: owner / demo
+6. Click "Load demo data".
+
+TO CONFIGURE REAL SERVICES
+1. Double-click configure_windows.bat.
+2. Add the credentials you have to .env.
+3. Save, close, and restart start_windows.bat.
+
+IMPORTANT BEFORE PUBLIC DEPLOYMENT
+- Set DEMO_MODE=false.
+- Change ADMIN_PASSWORD to a strong unique password.
+- Set INGEST_API_KEY.
+- Set PUBLIC_BASE_URL to your HTTPS domain.
+- Configure Twilio webhook validation and Stripe webhook secret.
+- Use one app worker with SQLite, and mount persistent storage for /app/data.
+
+Until credentials are added, RevenueSeal safely SIMULATES outbound messages.

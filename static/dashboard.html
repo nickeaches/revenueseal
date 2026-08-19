@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RevenueSeal Owner Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="dash-body">
+<header class="nav shell"><a class="brand" href="/"><span class="mark">R</span><span>RevenueSeal</span></a><nav><a href="/">Customer site</a><a href="/billing/portal">Billing</a><button class="button ghost" onclick="seed()">Load demo data</button></nav></header>
+<main class="shell dash">
+  <div class="dash-title"><div><div class="eyebrow">Revenue recovery dashboard</div><h1>Nothing falls through the cracks.</h1></div><button class="button primary" onclick="runNow()">Run automation now</button></div>
+  <section id="stats" class="stat-grid"></section>
+  <section class="panel"><div class="panel-head"><div><h2>System status</h2><p>Know what is live before you trust it with real customers.</p></div></div><div id="system" class="status-grid"></div></section>
+  <section class="panel"><div class="panel-head"><div><h2>Lead pipeline</h2><p>Mark recovered only when RevenueSeal materially helped save or advance the opportunity.</p></div><button class="button" onclick="refreshAll()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Lead</th><th>Source</th><th>Need</th><th>Est. value</th><th>Status</th><th>Won value</th><th>Recovered?</th></tr></thead><tbody id="leads"></tbody></table></div></section>
+  <div class="grid two dash-grid">
+    <section class="panel"><div class="panel-head"><div><h2>Message log</h2><p>Live or simulated outbound activity.</p></div></div><div id="messages" class="activity"></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Automation queue</h2><p>Follow-ups cancel when leads reply, opt out, win, or lose.</p></div></div><div id="tasks" class="activity"></div></section>
+  </div>
+</main>
+<script>
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Number(n||0));
+const escapeHtml=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+async function json(url,opts){const r=await fetch(url,opts); if(!r.ok) throw new Error(await r.text()); return r.json()}
+async function refreshStats(){const s=await json('/api/stats'); document.querySelector('#stats').innerHTML=[['Recovered revenue',money(s.recovered_revenue)],['Tracked won revenue',money(s.tracked_won_revenue)],['Engaged pipeline',money(s.engaged_pipeline)],['Leads captured',s.leads],['Conversion',s.conversion_rate+'%'],['Follow-ups queued',s.pending_tasks]].map(([a,b])=>`<article class="stat"><small>${a}</small><strong>${b}</strong></article>`).join('')}
+async function refreshSystem(){const s=await json('/api/system-status'); const bits=[['AI follow-up',s.integrations.ai],['SMS',s.integrations.sms],['Email',s.integrations.email],['Stripe billing',s.integrations.billing]]; let html=bits.map(([a,b])=>`<div class="status-item"><span class="status-dot ${b?'on':'off'}"></span><div><b>${a}</b><small>${b?'LIVE':'SIMULATED / NOT CONNECTED'}</small></div></div>`).join(''); if(s.warnings.length) html+=`<div class="status-warning"><b>Before launch</b><p>${s.warnings.map(escapeHtml).join(' · ')}</p></div>`; document.querySelector('#system').innerHTML=html}
+async function refreshLeads(){const rows=await json('/api/leads'); document.querySelector('#leads').innerHTML=rows.map(x=>`<tr><td><b>${escapeHtml(x.name)}</b><small>${escapeHtml(x.phone||x.email||'No contact')}</small></td><td><span class="tag">${escapeHtml(x.source)}</span></td><td>${escapeHtml(x.need)}</td><td>${money(x.estimated_value)}</td><td><select onchange="updateLead(${x.id},this.value,null,null)">${['new','contacted','qualified','quoted','won','lost'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input class="money-input" type="number" value="${Number(x.won_value||0)}" onchange="updateLead(${x.id},null,this.value,null)" /></td><td><label class="recover-toggle"><input type="checkbox" ${x.recovered?'checked':''} onchange="updateLead(${x.id},null,null,this.checked)"><span>${x.recovered?'Yes':'No'}</span></label></td></tr>`).join('')||'<tr><td colspan="7">No leads yet. Load demo data or submit the form on the customer site.</td></tr>'}
+async function updateLead(id,status,won,recovered){let body={}; if(status) body.status=status; if(won!==null) body.won_value=Number(won); if(recovered!==null) body.recovered=Boolean(recovered); await json('/api/leads/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); refreshAll()}
+async function refreshMessages(){const rows=await json('/api/messages?limit=20'); document.querySelector('#messages').innerHTML=rows.map(x=>`<div class="activity-row"><div><b>${escapeHtml(x.lead_name)}</b><p>${escapeHtml(x.body)}</p></div><div><span class="tag">${escapeHtml(x.channel)}</span><small>${escapeHtml(x.delivery)}${x.task_kind?' · '+escapeHtml(x.task_kind.replaceAll('_',' ')):''}</small></div></div>`).join('')||'<p>No messages yet.</p>'}
+async function refreshTasks(){const rows=await json('/api/tasks?limit=30'); document.querySelector('#tasks').innerHTML=rows.map(x=>`<div class="activity-row"><div><b>${escapeHtml(x.lead_name)}</b><p>${escapeHtml(x.kind.replaceAll('_',' '))}</p></div><div><span class="tag ${x.status}">${escapeHtml(x.status)}</span><small>${new Date(x.due_at).toLocaleString()}</small></div></div>`).join('')||'<p>No tasks yet.</p>'}
+async function refreshAll(){await Promise.all([refreshStats(),refreshSystem(),refreshLeads(),refreshMessages(),refreshTasks()])}
+async function seed(){try{await json('/api/demo/seed',{method:'POST'}); refreshAll()}catch(e){alert(e.message)}}
+async function runNow(){await json('/api/run-automation',{method:'POST'}); refreshAll()}
+refreshAll(); setInterval(()=>{refreshStats();refreshSystem();refreshMessages();refreshTasks()},15000);
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RevenueSeal — Seal the leaks. Recover the revenue.</title>
+  <meta name="description" content="RevenueSeal responds to new leads, follows up automatically, recovers missed opportunities, and shows businesses the revenue it helped recover." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="nav shell">
+    <a class="brand" href="/"><span class="mark">R</span><span>RevenueSeal</span></a>
+    <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="button ghost" href="/dashboard">Owner dashboard</a></nav>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow">Revenue recovery infrastructure</div>
+        <h1>Seal the leaks in your customer pipeline.</h1>
+        <p class="lede">RevenueSeal answers new inquiries, follows up automatically, recovers missed opportunities, and gives owners a clean view of the revenue those workflows actually influenced.</p>
+        <div class="actions"><a class="button primary" href="https://buy.stripe.com/28E00l3FxeuudJUg4U67S01">Start the Pro pilot</a><a class="button" href="#demo">Try the lead flow</a></div>
+        <div class="proof"><span>Missed-call recovery</span><span>Lead follow-up</span><span>Quote recovery</span><span>Review requests</span></div>
+      </div>
+      <div class="hero-card glass">
+        <div class="mini-head"><span>RevenueSeal recovery feed</span><span class="live">● LIVE</span></div>
+        <div class="metric"><small>Attributed recovered revenue</small><strong>$18,420</strong><em>this month</em></div>
+        <div class="feed"><div><b>Missed call rescued</b><span>Booked · $850</span></div><div><b>Quote follow-up</b><span>Won · $4,200</span></div><div><b>Old lead reactivated</b><span>Qualified · $1,800</span></div></div>
+      </div>
+    </section>
+
+    <section class="logos shell"><span>PLUMBERS</span><span>DENTISTS</span><span>CONTRACTORS</span><span>LAW FIRMS</span><span>AGENCIES</span><span>LOCAL SERVICES</span></section>
+
+    <section id="how" class="section shell">
+      <div class="section-head"><div class="eyebrow">One simple job</div><h2>Stop paid-for opportunities from quietly disappearing.</h2></div>
+      <div class="grid three">
+        <article class="feature"><span>01</span><h3>Capture</h3><p>Website inquiry, missed call, referral, or CRM lead enters one follow-up pipeline.</p></article>
+        <article class="feature"><span>02</span><h3>Recover</h3><p>RevenueSeal responds immediately, keeps the conversation alive, and stops automation when a person replies or the opportunity closes.</p></article>
+        <article class="feature"><span>03</span><h3>Measure</h3><p>The owner sees pipeline, wins, conversion, message activity, and only the revenue explicitly attributed to recovery workflows.</p></article>
+      </div>
+    </section>
+
+    <section id="demo" class="section shell split">
+      <div><div class="eyebrow">Interactive product demo</div><h2>Put a lead into RevenueSeal.</h2><p>Submit the form. The backend creates the lead, schedules the follow-up sequence, and runs the first response. With no messaging credentials configured, delivery is simulated and fully logged in the owner dashboard.</p></div>
+      <form class="lead-form glass" action="/lead" method="post">
+        <label>Name<input required name="name" placeholder="Jordan Reed" /></label>
+        <div class="form-grid"><label>Phone<input name="phone" placeholder="+1 555 555 0100" /></label><label>Email<input name="email" type="email" placeholder="jordan@company.com" /></label></div>
+        <label>What do you need?<textarea name="need" placeholder="I need an estimate for..."></textarea></label>
+        <label>Estimated opportunity value<input name="estimated_value" type="number" min="0" step="50" value="1000" /></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="check"><input name="consent_sms" type="checkbox" /><span>I agree to receive recurring text messages about this request from the business I contacted. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe.</span></label>
+        <button class="button primary full" type="submit">Create lead + run follow-up</button>
+        <small>Demo mode safely simulates outbound delivery until live providers are connected.</small>
+      </form>
+    </section>
+
+    <section id="pricing" class="section shell">
+      <div class="section-head center"><div class="eyebrow">Pilot pricing</div><h2>Charge for recovered opportunity, not another dashboard.</h2></div>
+      <div class="grid three pricing">
+        <article class="price"><small>ESSENTIAL</small><h3>$299<span>/mo</span></h3><p>+$499 setup</p><ul><li>Instant lead response</li><li>Missed-call recovery</li><li>Automated follow-up</li><li>Review requests</li><li>Recovery dashboard</li></ul><a class="button full" href="https://buy.stripe.com/bJefZj8ZRbiifS29Gw67S00">Start Essential</a></article>
+        <article class="price featured"><small>PRO</small><h3>$599<span>/mo</span></h3><p>+$999 setup</p><ul><li>Everything in Essential</li><li>AI-written replies</li><li>Email automation</li><li>Quote follow-up</li><li>Reactivation campaigns</li><li>CRM-ready API</li></ul><a class="button primary full" href="https://buy.stripe.com/28E00l3FxeuudJUg4U67S01">Start Pro</a></article>
+        <article class="price"><small>MULTI-LOCATION</small><h3>$1,299<span>/mo</span></h3><p>+$1,499 setup</p><ul><li>Multiple locations</li><li>Advanced routing</li><li>Custom workflows</li><li>Priority support</li><li>White-label ready</li></ul><a class="button full" href="https://buy.stripe.com/fZu28tdg73PQfS24mc67S02">Start Multi-location</a></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><div class="brand"><span class="mark">R</span><span>RevenueSeal</span></div><p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p></footer>
+  <script>
+    const p=new URLSearchParams(location.search); if(p.has('thanks')){alert('Lead created. Open the owner dashboard to see the automated response and follow-up queue.');}
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+RevenueSeal GitHub/Vercel Deploy Package
+
+This package is sanitized for GitHub:
+- No .env file
+- No database credentials
+- No local SQLite database
+- No Python cache files
+- Initial Vercel cron disabled for Hobby-plan-safe first deployment
+
+Before first production deployment, set these Vercel Environment Variables:
+1. DATABASE_URL = your Neon pooled connection string
+2. DEMO_MODE = false
+3. ADMIN_PASSWORD = a strong private password
+
+Optional later:
+ADMIN_USERNAME
+PUBLIC_BASE_URL
+INGEST_API_KEY
+CRON_SECRET
+STRIPE_SECRET_KEY
+STRIPE_WEBHOOK_SECRET
+Twilio/SendGrid/OpenAI credentials as needed
+
+After the first successful deployment, RevenueSeal can be connected to Stripe webhooks,
+automation scheduling, and its custom domain.
